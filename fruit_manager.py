@@ -1,13 +1,13 @@
 import json
 
 
-def ouvrir_inventaire(path="inventaire.json"):
+def ouvrir_inventaire(path="data/inventaire.json"):
     with open(path, "r", encoding="utf-8") as fichier:
         inventaire = json.load(fichier)
     return inventaire
 
 
-def ecrire_inventaire(inventaire, path="inventaire.json"):
+def ecrire_inventaire(inventaire, path="data/inventaire.json"):
     with open(path, "w", encoding="utf-8") as fichier:
         json.dump(inventaire, fichier, ensure_ascii=False, indent=4)
 
@@ -55,7 +55,7 @@ if __name__ == "__main__":
     afficher_inventaire(inventaire)
 
     recolter(inventaire, "bananes", 10)
-    inventaire, tresorerie = vendre(inventaire, "bananes", 5)
+    inventaire, tresorerie = vendre(inventaire, "bananes", 5, tresorerie)
 
     ecrire_inventaire(inventaire)
     ecrire_tresorerie(tresorerie)
